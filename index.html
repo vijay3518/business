@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Fly Overseas – Study Abroad, Visa & Travel Experts</title>
+  <meta name="description" content="Next Fly Overseas – Your trusted partner for Study Abroad, Visa Assistance, and Tourist Packages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #0b2454;
+      --navy-mid:   #0d2d6b;
+      --navy-light: #1a3d85;
+      --navy-pale:  #e8eef8;
+      --accent:     #1558d6;
+      --white:      #ffffff;
+      --off-white:  #f7f9fc;
+      --gray:       #e2e8f4;
+      --text:       #0b1e3d;
+      --text-mid:   #3a4f72;
+      --text-muted: #7a8bab;
+      --border:     #dce5f5;
+      --shadow-sm:  0 2px 12px rgba(11,36,84,0.07);
+      --shadow-md:  0 8px 32px rgba(11,36,84,0.12);
+      --shadow-lg:  0 20px 60px rgba(11,36,84,0.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .logo-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; box-shadow: 0 4px 14px rgba(11,36,84,0.25);
+    }
+    .logo-text span:first-child { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .logo-text span:last-child { display: block; font-size: 0.62rem; font-weight: 500; color: var(--text-muted); letter-spacing: 1.8px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--accent); border-radius: 2px; transform: scaleX(0); transition: transform 0.25s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { background: var(--navy) !important; color: var(--white) !important; padding: 0.55rem 1.4rem; border-radius: 8px; font-weight: 600 !important; box-shadow: 0 4px 14px rgba(11,36,84,0.2); }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; display: block; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 7rem 5% 5rem;
+      background: linear-gradient(150deg, #edf3ff 0%, #ffffff 45%, #f0f5ff 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-dots { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, #c0d2f0 1.2px, transparent 1.2px); background-size: 30px 30px; opacity: 0.4; }
+    .hero-ring { position: absolute; right: -2%; top: 50%; transform: translateY(-50%); width: 50vw; max-width: 640px; aspect-ratio: 1; pointer-events: none; }
+    .hrc { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(11,36,84,0.08); animation: spinRing linear infinite; }
+    .hrc:nth-child(1) { animation-duration: 44s; }
+    .hrc:nth-child(2) { inset: 10%; border-color: rgba(21,88,214,0.1); animation-duration: 30s; animation-direction: reverse; }
+    .hrc:nth-child(3) { inset: 22%; border-color: rgba(11,36,84,0.07); animation-duration: 22s; }
+    .rdot { position: absolute; top: 0; left: 50%; margin: -5px 0 0 -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(21,88,214,0.5); }
+    @keyframes spinRing { from{transform:rotate(0deg);}to{transform:rotate(360deg);} }
+
+    .hero-content { position: relative; z-index: 2; max-width: 580px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--navy-pale); border: 1px solid #c5d3ee;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--navy); margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: bpulse 2s infinite; }
+    @keyframes bpulse { 0%,100%{opacity:1;}50%{opacity:0.35;} }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 900; line-height: 1.1; color: var(--navy); animation: fadeUp 0.8s 0.15s ease both; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { margin-top: 1.4rem; font-size: 1.05rem; line-height: 1.75; color: var(--text-mid); max-width: 470px; animation: fadeUp 0.8s 0.3s ease both; }
+    .hero-actions { margin-top: 2.4rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--accent)); color: var(--white); padding: 0.88rem 2rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; box-shadow: 0 6px 22px rgba(11,36,84,0.28); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(11,36,84,0.35); }
+    .btn-secondary { background: var(--white); color: var(--navy); border: 1.5px solid var(--border); padding: 0.88rem 2rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; box-shadow: var(--shadow-sm); transition: border-color 0.2s, background 0.2s, color 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--navy-pale); }
+    .hero-stats { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(4,1fr); background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-md); max-width: 480px; animation: fadeUp 0.8s 0.6s ease both; }
+    .stat-item { padding: 1.2rem 0.5rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .stat-label { font-size: 0.67rem; color: var(--text-muted); margin-top: 0.3rem; font-weight: 500; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);} }
+
+    /* SECTIONS */
+    section { padding: 6rem 5%; }
+    .section-label { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); background: var(--navy-pale); padding: 0.35rem 0.9rem; border-radius: 100px; margin-bottom: 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.2; color: var(--navy); }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-desc { margin-top: 0.85rem; font-size: 0.97rem; line-height: 1.75; color: var(--text-mid); max-width: 460px; }
+
+    /* SERVICES */
+    #services { background: var(--off-white); }
+    .services-grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.5rem; }
+    .service-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 2.2rem; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+    .service-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--navy), var(--accent)); transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: #b8ccf0; }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon { width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, var(--navy-pale), #d8e6ff); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 1.3rem; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 0.7rem; }
+    .service-card p { font-size: 0.9rem; line-height: 1.68; color: var(--text-mid); }
+    .service-features { margin-top: 1.3rem; list-style: none; }
+    .service-features li { font-size: 0.84rem; color: var(--text-mid); padding: 0.35rem 0; border-bottom: 1px solid var(--gray); display: flex; align-items: center; gap: 0.6rem; }
+    .service-features li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+    .service-features li:last-child { border-bottom: none; }
+
+    /* COUNTRIES */
+    #countries { background: var(--white); }
+    .countries-intro { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .countries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 1rem; }
+    .country-card { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.3rem 0.75rem; text-align: center; transition: transform 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s; }
+    .country-card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--navy-pale); box-shadow: var(--shadow-md); }
+    .country-flag { font-size: 2.1rem; margin-bottom: 0.5rem; }
+    .country-name { font-size: 0.87rem; font-weight: 700; color: var(--navy); }
+    .country-type { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* WHY US – dark navy section */
+    #why { background: var(--navy); }
+    #why .section-label { background: rgba(255,255,255,0.1); color: #90b8ff; }
+    #why .section-title { color: var(--white); }
+    #why .section-desc { color: rgba(255,255,255,0.58); }
+    .why-grid { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .why-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.75rem; display: flex; gap: 1.25rem; align-items: flex-start; transition: background 0.25s, border-color 0.25s; }
+    .why-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(144,184,255,0.3); }
+    .why-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: rgba(144,184,255,0.22); line-height: 1; flex-shrink: 0; min-width: 40px; }
+    .why-item h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .why-item p { font-size: 0.86rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* PROCESS */
+    #process { background: var(--off-white); }
+    .process-steps { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .step { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 2rem 1.5rem; text-align: center; transition: box-shadow 0.25s, border-color 0.25s; }
+    .step:hover { box-shadow: var(--shadow-md); border-color: #b8ccf0; }
+    .step-circle { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--accent)); color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; box-shadow: 0 6px 20px rgba(11,36,84,0.25); }
+    .step h4 { font-size: 0.97rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.83rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--white); }
+    .testimonials-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.5rem; }
+    .testi-card { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 18px; padding: 2rem; transition: transform 0.25s, box-shadow 0.25s; }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stars { color: #f5a623; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .testi-card p { font-size: 0.92rem; line-height: 1.72; color: var(--text-mid); font-style: italic; }
+    .testi-author { margin-top: 1.5rem; display: flex; align-items: center; gap: 0.85rem; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: var(--white); flex-shrink: 0; }
+    .testi-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .testi-detail { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* CTA */
+    .cta-section { padding: 0 5% 6rem; }
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%); border-radius: 24px; padding: 4rem 3rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(11,36,84,0.3); }
+    .cta-banner::before { content:''; position:absolute; top:-100px; right:-100px; width:350px; height:350px; border-radius:50%; background:rgba(255,255,255,0.05); }
+    .cta-banner::after { content:''; position:absolute; bottom:-80px; left:-80px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,0.04); }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--white); margin-bottom: 0.75rem; position: relative; z-index: 1; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-bottom: 2.2rem; font-size: 1rem; position: relative; z-index: 1; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-white { background: var(--white); color: var(--navy); padding: 0.88rem 2rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.15); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); padding: 0.88rem 2rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+    /* CONTACT */
+    #contact { background: var(--off-white); }
+    .contact-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 3.5rem; }
+    .contact-info-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .contact-item { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; gap: 1rem; align-items: center; transition: border-color 0.2s, box-shadow 0.2s; }
+    .contact-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .contact-item-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--navy-pale), #d8e6ff); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item-text span:first-child { display: block; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .contact-item-text span:last-child { font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+    .contact-form-wrap { background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 2.2rem; box-shadow: var(--shadow-md); }
+    .contact-form-wrap h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 1.5rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text-mid); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s, background 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px rgba(21,88,214,0.08); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit { background: linear-gradient(135deg, var(--navy), var(--accent)); color: var(--white); border: none; border-radius: 10px; padding: 0.95rem 2rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; box-shadow: 0 6px 20px rgba(11,36,84,0.25); width: 100%; transition: transform 0.2s, box-shadow 0.2s; }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(11,36,84,0.35); }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 3.5rem 5% 1.75rem; }
+    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-logo .logo-text span:first-child { color: var(--white); }
+    .footer-logo .logo-text span:last-child { color: rgba(255,255,255,0.4); }
+    .footer-brand-text { font-size: 0.86rem; color: rgba(255,255,255,0.45); margin-top: 0.85rem; line-height: 1.68; max-width: 230px; }
+    .footer-col h5 { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul li a { font-size: 0.86rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #90b8ff; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: #90b8ff; text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) { .process-steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } .contact-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr 1fr; } .hero-ring { display: none; } }
+    @media (max-width: 640px) {
+      .nav-links { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1.5rem 5%; gap: 1.2rem; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-stats { grid-template-columns: 1fr 1fr; max-width: 100%; }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      section { padding: 4rem 5%; }
+      .cta-banner { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">✈️</div>
+    <div class="logo-text"><span>Next Fly Overseas</span><span>Your Global Journey Starts Here</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#countries">Destinations</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-dots"></div>
+  <div class="hero-ring">
+    <div class="hrc"><div class="rdot"></div></div>
+    <div class="hrc"><div class="rdot"></div></div>
+    <div class="hrc"><div class="rdot"></div></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="bdot"></div> Trusted Overseas Consultants</div>
+    <h1>Your Dream<br/><em>Destination</em><br/>Awaits You</h1>
+    <p class="hero-sub">From study abroad programs and visa assistance to unforgettable tourist packages — Next Fly Overseas makes your global journey seamless and stress-free.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get Free Consultation →</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">5000+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Visa Success</div></div>
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Countries</div></div>
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Yrs Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <div class="section-title">Expert Services for <em>Every Journey</em></div>
+  <p class="section-desc">Whether you're planning to study, work, or travel abroad, we provide end-to-end assistance tailored to your goals.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>Study Abroad</h3>
+      <p>Turn your academic dreams into reality. We help you choose the right university, country, and program — then handle everything from application to enrollment.</p>
+      <ul class="service-features">
+        <li>University Selection & Counselling</li>
+        <li>Application & SOP Assistance</li>
+        <li>Student Visa Processing</li>
+        <li>Pre-Departure Orientation</li>
+        <li>Accommodation Support</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Visa Assistance</h3>
+      <p>Navigating visa applications can be complex. Our experienced team ensures your documents are perfect and your application has the best chance of approval.</p>
+      <ul class="service-features">
+        <li>Tourist & Visit Visa</li>
+        <li>Student Visa</li>
+        <li>Work Permit & Employment Visa</li>
+        <li>Business Visa</li>
+        <li>Document Verification & Attestation</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌍</div>
+      <h3>Tourist Packages</h3>
+      <p>Experience the world without worry. Our curated travel packages cover flights, stays, itineraries, and local experiences — all at the best value.</p>
+      <ul class="service-features">
+        <li>Customised Tour Itineraries</li>
+        <li>Flight & Hotel Bookings</li>
+        <li>Travel Insurance</li>
+        <li>Group & Family Packages</li>
+        <li>Honeymoon & Special Trips</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES -->
+<section id="countries">
+  <div class="countries-intro">
+    <div>
+      <div class="section-label">Popular Destinations</div>
+      <div class="section-title">We Cover <em>50+ Countries</em></div>
+    </div>
+    <a href="#contact" class="btn-secondary">Ask About Your Country</a>
+  </div>
+  <div class="countries-grid">
+    <div class="country-card"><div class="country-flag">🇺🇸</div><div class="country-name">USA</div><div class="country-type">Study · Work · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇨🇦</div><div class="country-name">Canada</div><div class="country-type">Study · PR · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇦🇺</div><div class="country-name">Australia</div><div class="country-type">Study · Work · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇬🇧</div><div class="country-name">UK</div><div class="country-type">Study · Work · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇩🇪</div><div class="country-name">Germany</div><div class="country-type">Study · Work</div></div>
+    <div class="country-card"><div class="country-flag">🇳🇿</div><div class="country-name">New Zealand</div><div class="country-type">Study · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇸🇬</div><div class="country-name">Singapore</div><div class="country-type">Work · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇦🇪</div><div class="country-name">Dubai / UAE</div><div class="country-type">Work · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇮🇪</div><div class="country-name">Ireland</div><div class="country-type">Study · Work</div></div>
+    <div class="country-card"><div class="country-flag">🇫🇷</div><div class="country-name">France</div><div class="country-type">Study · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇮🇹</div><div class="country-name">Italy</div><div class="country-type">Study · Travel</div></div>
+    <div class="country-card"><div class="country-flag">🇯🇵</div><div class="country-name">Japan</div><div class="country-type">Study · Travel</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Why Choose Us</div>
+  <div class="section-title">The Next Fly <em>Advantage</em></div>
+  <p class="section-desc">What sets us apart from every other overseas consultancy.</p>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-num">01</div><div><h4>Certified & Experienced Consultants</h4><p>Our team includes certified immigration and education consultants with over a decade of hands-on experience helping students and families.</p></div></div>
+    <div class="why-item"><div class="why-num">02</div><div><h4>98% Visa Approval Rate</h4><p>Our meticulous document preparation and thorough pre-submission checks have resulted in an exceptional visa approval track record.</p></div></div>
+    <div class="why-item"><div class="why-num">03</div><div><h4>End-to-End Support</h4><p>From first consultation to arrival at your destination — we are with you at every step, ensuring zero confusion and full confidence.</p></div></div>
+    <div class="why-item"><div class="why-num">04</div><div><h4>Transparent Pricing</h4><p>No hidden fees. No surprises. We provide a clear breakdown of all costs upfront so you can plan with complete peace of mind.</p></div></div>
+    <div class="why-item"><div class="why-num">05</div><div><h4>Personalised Guidance</h4><p>Every client is unique. We tailor our advice and solutions to your specific background, goals, and timeline.</p></div></div>
+    <div class="why-item"><div class="why-num">06</div><div><h4>After-Service Support</h4><p>Our relationship doesn't end after you get your visa. We assist with accommodation, banking, orientation, and settling in abroad.</p></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <div class="section-title">Simple 4-Step <em>Process</em></div>
+  <p class="section-desc">Getting started is easy. Here's how we take you from dream to destination.</p>
+  <div class="process-steps">
+    <div class="step"><div class="step-circle">1</div><h4>Free Consultation</h4><p>Book a free session with our expert. We understand your goals and recommend the best path forward.</p></div>
+    <div class="step"><div class="step-circle">2</div><h4>Plan & Prepare</h4><p>We create a personalised roadmap and guide you through every document requirement.</p></div>
+    <div class="step"><div class="step-circle">3</div><h4>Apply & Track</h4><p>We submit your application, coordinate with authorities, and keep you updated at every stage.</p></div>
+    <div class="step"><div class="step-circle">4</div><h4>Depart with Confidence</h4><p>With visa in hand, we help with pre-departure prep, travel bookings, and arrival guidance.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client Stories</div>
+  <div class="section-title">Real Results, <em>Real People</em></div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Next Fly Overseas made my dream of studying in Canada a reality. From shortlisting universities to getting my study permit, everything was handled professionally. I couldn't have done it without them."</p>
+      <div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rahul Sharma</div><div class="testi-detail">Student · University of Toronto, Canada</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"I had a complex visa application that was rejected once before. Their team reviewed everything, fixed the gaps, and got my UK visa approved in record time. Highly recommend!"</p>
+      <div class="testi-author"><div class="testi-avatar">P</div><div><div class="testi-name">Priya Menon</div><div class="testi-detail">Professional · UK Work Visa</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"We booked our Europe family tour through Next Fly and it was absolutely seamless. The itinerary was perfect, the hotels were excellent, and the visa process was smooth. Will definitely book again!"</p>
+      <div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Arvind & Family</div><div class="testi-detail">Tourist Package · Europe</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-banner">
+    <h2>Ready to Begin Your Global Journey?</h2>
+    <p>Talk to our experts today — your first consultation is completely free.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-white">Book Free Consultation</a>
+      <a href="tel:+919999999999" class="btn-outline-white">📞 Call Us Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Start Your Journey <em>Today</em></div>
+  <div class="contact-grid">
+    <div>
+      <p class="section-desc">Reach out to us via phone, email, or fill in the form. Our consultants will get back to you within 24 hours.</p>
+      <div class="contact-info-cards">
+        <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><span>Phone / WhatsApp</span><span>+91 99999 99999</span></div></div>
+        <div class="contact-item"><div class="contact-item-icon">✉️</div><div class="contact-item-text"><span>Email</span><span>info@nextflyoverseas.com</span></div></div>
+        <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><span>Office</span><span>Hyderabad, Telangana, India</span></div></div>
+        <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><span>Working Hours</span><span>Mon – Sat: 9:00 AM – 7:00 PM</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h4>Send Us a Message</h4>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" /></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" /></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-group"><label>Service Interested In</label>
+          <select><option value="">Select a service...</option><option>Study Abroad</option><option>Student Visa</option><option>Tourist Visa</option><option>Work Permit</option><option>Tourist Package</option><option>PR / Immigration</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Destination Country</label><input type="text" placeholder="e.g. Canada, UK, Australia..." /></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your goals and any questions you have..."></textarea></div>
+        <button class="form-submit" onclick="alert('Thank you! We will contact you within 24 hours.')">Send Message & Request Consultation →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="logo footer-logo">
+        <div class="logo-icon">✈️</div>
+        <div class="logo-text"><span>Next Fly Overseas</span><span>Your Global Journey Starts Here</span></div>
+      </a>
+      <p class="footer-brand-text">Trusted overseas consultants helping thousands of students, professionals, and families reach their global goals since 2014.</p>
+    </div>
+    <div class="footer-col"><h5>Services</h5><ul><li><a href="#services">Study Abroad</a></li><li><a href="#services">Visa Assistance</a></li><li><a href="#services">Tourist Packages</a></li><li><a href="#services">Work Permits</a></li><li><a href="#services">PR & Immigration</a></li></ul></div>
+    <div class="footer-col"><h5>Destinations</h5><ul><li><a href="#countries">USA & Canada</a></li><li><a href="#countries">UK & Ireland</a></li><li><a href="#countries">Australia & NZ</a></li><li><a href="#countries">Europe</a></li><li><a href="#countries">UAE & Asia</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="#why">About Us</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#process">How It Works</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="footer-bottom">
+    <p>© 2025 Next Fly Overseas. All rights reserved. | <a href="https://nextflyoverseas.com">nextflyoverseas.com</a></p>
+    <p>Made with ❤️ for dreamers who dare to fly.</p>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 24px rgba(11,36,84,0.13)' : '0 2px 12px rgba(11,36,84,0.07)';
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card,.why-item,.step,.testi-card,.country-card,.contact-item').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(18px)';
+    el.style.transition='opacity 0.55s ease, transform 0.55s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
